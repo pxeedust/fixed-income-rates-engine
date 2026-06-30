@@ -1,2 +1,1 @@
-"""Fixed Income & Rates Structuring Risk Engine package."""
-
+"""Fixed Income Rates Engine package."""

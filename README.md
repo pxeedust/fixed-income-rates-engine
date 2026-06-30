@@ -1,18 +1,8 @@
-# Fixed Income & Rates Structuring Risk Engine
+# Fixed Income Rates Engine
 
 Python, QuantLib-Python, Pandas, NumPy, Streamlit, Plotly, Requests, local CSV cache, and pytest.
 
-This project is a front-office style fixed-income analytics application for Treasury curve construction, bond pricing, vanilla swap valuation, rate-risk scenarios, key-rate exposure, and DV01 hedge sizing. It is intentionally transparent: the models use simplified but auditable discounted-cash-flow logic so interviewers can inspect how curve shocks flow through pricing, P&L, and structuring recommendations.
-
-## Desk Relevance
-
-- Fixed Income Quant: curve interpolation, discount factors, forwards, and pricing/risk functions.
-- Bond Quant: clean/dirty price, accrued interest, YTM, duration, convexity, and DV01.
-- Rates Structuring: swap-based DV01 hedge sizing and 2s10s steepener context.
-- Derivative Structuring: fixed-for-floating swap valuation, par swap rate, PV01, and curve DV01.
-- Front Office Risk: scenario P&L, key-rate risk, dominant driver, and hedge interpretation.
-- Index Structuring: Treasury curve and bucket-risk analytics relevant to fixed-income index exposures.
-- Public Finance IB: rate-shock analytics for long-duration bond portfolios and hedge discussion.
+This project is a fixed-income analytics app for Treasury curve construction, bond pricing, vanilla swap valuation, rate-risk scenarios, key-rate exposure, and DV01 hedge sizing. The models use simplified discounted-cash-flow logic so the calculations are easy to inspect and test.
 
 ## Features
 
@@ -167,4 +157,3 @@ fixed-income-rates-engine/
     |-- plots/
     `-- sample_results.csv
 ```
-

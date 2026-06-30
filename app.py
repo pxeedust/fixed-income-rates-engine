@@ -1,4 +1,4 @@
-"""Streamlit application for the Fixed Income & Rates Structuring Risk Engine."""
+"""Streamlit application for the Fixed Income Rates Engine."""
 
 from __future__ import annotations
 
@@ -18,7 +18,7 @@ from src.swap_pricer import VanillaSwapPricer
 
 
 st.set_page_config(
-    page_title="Fixed Income & Rates Structuring Risk Engine",
+    page_title="Fixed Income Rates Engine",
     page_icon="FI",
     layout="wide",
 )
@@ -98,17 +98,13 @@ with st.sidebar:
     st.title("Rates Risk Engine")
     st.markdown(
         """
-        Front-office style analytics for Treasury curves, fixed-rate bonds,
-        vanilla swaps, scenario risk, and DV01 hedge sizing.
-
-        **Desk relevance**
-        Fixed Income Quant, Rates Structuring, Bond Quant, Derivative
-        Structuring, Front Office Risk, Index Structuring, and Public Finance IB.
+        Analytics for Treasury curves, fixed-rate bonds, vanilla swaps,
+        scenario risk, and DV01 hedge sizing.
         """
     )
     st.caption("Data source: FRED public CSV endpoint with deterministic fallback data.")
 
-st.title("Fixed Income & Rates Structuring Risk Engine")
+st.title("Fixed Income Rates Engine")
 st.caption("Python, QuantLib-Python, Pandas, Streamlit, Plotly, local cache, and pytest validation.")
 
 control_cols = st.columns(4)
@@ -135,7 +131,7 @@ tab_market, tab_curve, tab_bond, tab_portfolio, tab_swap, tab_risk, tab_structur
         "Bond Portfolio",
         "Swap Pricer",
         "Risk Dashboard",
-        "Structuring / Hedge",
+        "Hedge Sizing",
     ]
 )
 
@@ -438,4 +434,3 @@ try:
     latest_risk.to_csv(SAMPLE_RESULTS_PATH, index=False)
 except Exception:
     pass
-
