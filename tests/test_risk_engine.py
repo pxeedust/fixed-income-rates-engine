@@ -4,7 +4,7 @@ from src.bond_pricer import BondPortfolio
 from src.config import CURVE_SERIES, MATURITY_MAP
 from src.curve_builder import YieldCurveBuilder
 from src.risk_engine import RiskEngine
-from src.structuring import recommend_rate_shock_hedge
+from src.hedging import recommend_rate_shock_hedge
 from src.swap_pricer import VanillaSwapPricer
 
 
@@ -61,4 +61,3 @@ def test_hedge_recommendation_reduces_absolute_dv01():
     )
     hedge = recommend_rate_shock_hedge(portfolio_dv01, unit_swap.dv01(), target_hedge_pct=1.0)
     assert abs(float(hedge["after_hedge_dv01"])) < abs(float(hedge["before_hedge_dv01"]))
-

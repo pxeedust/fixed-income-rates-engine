@@ -60,7 +60,7 @@ Place screenshots in `outputs/plots/` after running the app:
 - `outputs/plots/market_data.png`
 - `outputs/plots/yield_curve.png`
 - `outputs/plots/risk_dashboard.png`
-- `outputs/plots/structuring_hedge.png`
+- `outputs/plots/hedge_sizing.png`
 
 ## Methodology
 
@@ -107,7 +107,7 @@ The risk engine shocks the curve and reprices positions instead of relying only 
 
 ### Hedging Logic
 
-The structuring layer sizes a pay-fixed swap hedge to offset a target percentage of a long fixed-rate bond portfolio's DV01. A long fixed-rate bond portfolio loses when rates rise; a pay-fixed swap gains when rates rise.
+The hedge sizing layer estimates the pay-fixed swap notional needed to offset a target percentage of a long fixed-rate bond portfolio's DV01. A long fixed-rate bond portfolio loses when rates rise; a pay-fixed swap gains when rates rise.
 
 ## Limitations
 
@@ -146,7 +146,7 @@ fixed-income-rates-engine/
 |   |-- bond_pricer.py
 |   |-- swap_pricer.py
 |   |-- risk_engine.py
-|   |-- structuring.py
+|   |-- hedging.py
 |   `-- utils.py
 |-- tests/
 |   |-- test_curve_builder.py

@@ -13,7 +13,7 @@ from src.config import RATE_SERIES, SAMPLE_RESULTS_PATH, ensure_directories
 from src.curve_builder import YieldCurveBuilder
 from src.data_loader import load_or_fetch_rates
 from src.risk_engine import RiskEngine
-from src.structuring import recommend_rate_shock_hedge, two_ten_steepener_trade
+from src.hedging import recommend_rate_shock_hedge, two_ten_steepener_trade
 from src.swap_pricer import VanillaSwapPricer
 
 
@@ -123,7 +123,7 @@ curve = YieldCurveBuilder(rates, valuation_date)
 
 default_portfolio_df = sample_bonds(curve.as_of_date)
 
-tab_market, tab_curve, tab_bond, tab_portfolio, tab_swap, tab_risk, tab_structuring = st.tabs(
+tab_market, tab_curve, tab_bond, tab_portfolio, tab_swap, tab_risk, tab_hedge = st.tabs(
     [
         "Market Data",
         "Yield Curve",
@@ -371,7 +371,7 @@ with tab_risk:
     st.plotly_chart(fig_krd, use_container_width=True)
     st.info(risk_table.loc[risk_table["scenario"].eq("Parallel +100 bps"), "interpretation"].iloc[0])
 
-with tab_structuring:
+with tab_hedge:
     st.subheader("Rate-Shock Hedge Recommendation")
     portfolio = make_portfolio(portfolio_editor, curve.as_of_date, curve)
     portfolio_summary = portfolio.portfolio_summary()

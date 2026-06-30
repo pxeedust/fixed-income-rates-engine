@@ -1,4 +1,4 @@
-"""Rates structuring and hedge recommendation utilities."""
+"""Hedge recommendation utilities."""
 
 from __future__ import annotations
 
@@ -85,4 +85,3 @@ def two_ten_steepener_trade(curve: YieldCurveBuilder, history: pd.DataFrame | No
     if history is not None and {"DGS2", "DGS10"}.issubset(history.columns):
         result["historical_spread"] = (history["DGS10"] - history["DGS2"]).dropna()
     return result
-

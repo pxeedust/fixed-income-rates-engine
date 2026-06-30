@@ -122,7 +122,7 @@ class YieldCurveBuilder:
         return pd.DataFrame(rows)
 
     def curve_slope_metrics(self) -> dict[str, float]:
-        """Return common rates desk curve slope and curvature metrics."""
+        """Return common curve slope and curvature metrics."""
 
         r_3m = self.zero_rate(0.25)
         r_2y = self.zero_rate(2.0)
