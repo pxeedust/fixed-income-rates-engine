@@ -7,13 +7,6 @@ from dataclasses import dataclass
 import numpy as np
 import pandas as pd
 
-try:
-    import QuantLib as ql  # noqa: F401
-
-    QUANTLIB_AVAILABLE = True
-except Exception:  # pragma: no cover - depends on local environment
-    QUANTLIB_AVAILABLE = False
-
 from .curve_builder import YieldCurveBuilder
 from .utils import generate_schedule, to_timestamp, year_fraction
 

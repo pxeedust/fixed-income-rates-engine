@@ -102,10 +102,9 @@ with st.sidebar:
         scenario risk, and DV01 hedge sizing.
         """
     )
-    st.caption("Data source: FRED public CSV endpoint with deterministic fallback data.")
+    st.caption("Data source: FRED public CSV endpoint.")
 
 st.title("Fixed Income Rates Engine")
-st.caption("Python, QuantLib-Python, Pandas, Streamlit, Plotly, local cache, and pytest validation.")
 
 control_cols = st.columns(4)
 with control_cols[0]:
@@ -118,6 +117,8 @@ with control_cols[3]:
     force_refresh = st.button("Refresh market data")
 
 rates = cached_rates(start_date, end_date, force_refresh)
+if rates.attrs.get("source") == "sample":
+    st.warning("FRED could not be reached. The rates below are generated sample data, not market data.")
 valuation_date = pd.Timestamp(valuation_date_input).normalize()
 curve = YieldCurveBuilder(rates, valuation_date)
 

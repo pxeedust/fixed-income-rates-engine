@@ -34,7 +34,7 @@ def fetch_fred_series(
     series_ids: list[str],
     start_date: str | date,
     end_date: str | date,
-    timeout: int = 12,
+    timeout: int = 60,
 ) -> pd.DataFrame:
     """Fetch public FRED graph CSV series without requiring an API key.
 
@@ -43,23 +43,19 @@ def fetch_fred_series(
     converted to decimal rates.
     """
 
-    frames: list[pd.DataFrame] = []
-    for series_id in series_ids:
-        response = requests.get(
-            FRED_CSV_URL,
-            params={"id": series_id, "cosd": str(start_date), "coed": str(end_date)},
-            timeout=timeout,
-        )
-        response.raise_for_status()
-        series_df = pd.read_csv(StringIO(response.text))
-        date_col = "observation_date" if "observation_date" in series_df.columns else "DATE"
-        if date_col not in series_df.columns or series_id not in series_df.columns:
-            raise ValueError(f"Unexpected FRED response for {series_id}.")
-        series_df[date_col] = pd.to_datetime(series_df[date_col])
-        series_df = series_df.set_index(date_col)[[series_id]]
-        frames.append(series_df)
-
-    combined = pd.concat(frames, axis=1).sort_index()
+    response = requests.get(
+        FRED_CSV_URL,
+        params={"id": ",".join(series_ids), "cosd": str(start_date), "coed": str(end_date)},
+        timeout=timeout,
+    )
+    response.raise_for_status()
+    combined = pd.read_csv(StringIO(response.text))
+    date_col = "observation_date" if "observation_date" in combined.columns else "DATE"
+    missing = [c for c in [date_col, *series_ids] if c not in combined.columns]
+    if missing:
+        raise ValueError(f"Unexpected FRED response, missing columns: {missing}")
+    combined[date_col] = pd.to_datetime(combined[date_col])
+    combined = combined.set_index(date_col)[series_ids].sort_index()
     combined = combined.loc[
         (combined.index >= pd.Timestamp(start_date)) & (combined.index <= pd.Timestamp(end_date))
     ]
@@ -125,7 +121,10 @@ def load_or_fetch_rates(
     end_date: str | date,
     force_refresh: bool = False,
 ) -> pd.DataFrame:
-    """Load cleaned rates from cache or FRED, falling back to generated data."""
+    """Load cleaned rates from cache or FRED, falling back to generated data.
+
+    ``attrs["source"]`` of the result is "FRED" or "sample". Sample data is never cached.
+    """
 
     ensure_directories()
     start = pd.Timestamp(start_date).normalize()
@@ -139,17 +138,24 @@ def load_or_fetch_rates(
             cached.index = cached.index.normalize()
             cached = cached.sort_index()
             if _cache_covers_range(cached, start, end) and set(RATE_SERIES).issubset(cached.columns):
-                return cached.loc[start:end, RATE_SERIES]
+                cached = cached.loc[start:end, RATE_SERIES]
+                cached.attrs["source"] = "FRED"
+                return cached
         except Exception:
             pass
 
+    source = "FRED"
     try:
         rates = fetch_fred_series(RATE_SERIES, start, end)
     except Exception:
+        source = "sample"
         rates = generate_sample_rates(start, end, RATE_SERIES)
 
     rates = _clean_rates(rates * 100.0, RATE_SERIES) if rates.max().max() < 1.0 else _clean_rates(rates, RATE_SERIES)
     rates.index.name = "date"
-    rates.reset_index().to_csv(RATES_CACHE_PATH, index=False)
-    return rates.loc[start:end, RATE_SERIES]
+    if source == "FRED":
+        rates.reset_index().to_csv(RATES_CACHE_PATH, index=False)
+    rates = rates.loc[start:end, RATE_SERIES]
+    rates.attrs["source"] = source
+    return rates
 

@@ -10,7 +10,7 @@ RAW_DATA_DIR = DATA_DIR / "raw"
 PROCESSED_DATA_DIR = DATA_DIR / "processed"
 OUTPUTS_DIR = PROJECT_ROOT / "outputs"
 PLOTS_DIR = OUTPUTS_DIR / "plots"
-RATES_CACHE_PATH = PROCESSED_DATA_DIR / "rates_cache.csv"
+RATES_CACHE_PATH = PROCESSED_DATA_DIR / "fred_rates_cache.csv"
 SAMPLE_RESULTS_PATH = OUTPUTS_DIR / "sample_results.csv"
 
 TREASURY_SERIES = [

@@ -17,7 +17,7 @@ class YieldCurveBuilder:
 
     The project intentionally uses a transparent linear interpolation and
     continuously compounded zero-rate approximation so calculations are easy to
-    audit in interviews. This is not a full Treasury bootstrap.
+    audit. This is not a full Treasury bootstrap.
     """
 
     rates: pd.DataFrame

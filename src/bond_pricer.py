@@ -8,13 +8,6 @@ from typing import Iterable
 import numpy as np
 import pandas as pd
 
-try:  # QuantLib is included for resume relevance, with manual DCF as fallback.
-    import QuantLib as ql  # noqa: F401
-
-    QUANTLIB_AVAILABLE = True
-except Exception:  # pragma: no cover - depends on local environment
-    QUANTLIB_AVAILABLE = False
-
 from .curve_builder import YieldCurveBuilder
 from .utils import (
     bracketed_root,
